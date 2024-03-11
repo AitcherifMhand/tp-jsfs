@@ -81,6 +81,12 @@ console.log(capitalize('timoleon'));
 //question2
 const majuscules=persons.map(p => p.name=capitalize(p.name)); 
 console.log(majuscules);
+//question3
+const myMap=function(array,func){
+    for(let i in array){
+        func();
+     }
+ };
 
 /*********************************************/
 
