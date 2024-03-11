@@ -78,6 +78,9 @@ const capitalize = function(word){
 };
 console.log(capitalize('mhand'));
 console.log(capitalize('timoleon'));
+//question2
+const majuscules=persons.map(p => p.name=capitalize(p.name)); 
+console.log(majuscules);
 
 /*********************************************/
 
