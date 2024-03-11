@@ -30,15 +30,43 @@ console.log(`example2(numbers, 5) : ${example2(numbers, 5)}`);
 /********** EXERCICE 1 ***********************/
 console.log(` *** EXERCICE 1 *** `);
 const persons = [ {name : 'timoleon', age : 12 }, {name : 'bilbo', age : 111 }, {name : 'frodo', age : 33 }];
-
-
+numbers.forEach((elt,i,array) => console.log(`${i} -->${elt}`));
+persons.forEach((elt)=> console.log(elt.name+' a '+elt.age+' ans '));
+const myForEach=function(array,func){
+    for(let i in array){
+       func(array[i],i,array);
+    }
+}; 
+myForEach(numbers,number  =>console.log(number));
+myForEach(persons,person  =>console.log(person.name+' a '+person.age+' ans'));
+persons.forEach(person  =>console.log(person.name+' a '+person.age+' ans'));
 /*********************************************/
 
 
 /********** EXERCICE 2 ***********************/
 console.log(` *** EXERCICE 2 *** `);
+//question 1
+console.log(numbers.map(elt => elt*10).forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
+//question 2
+const multiples=function(n,l){
+    return l.map(elt => elt*n);
+}
+console.log(multiples(7,numbers).forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
 
-
+//question 3
+const multiples5=function(l){
+    return l.map(elt => elt*5);
+}
+console.log(multiples5(numbers).forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
+//question 4
+const multiplesFactory=function(factor){
+    return function(l){
+        return l.map(elt => elt*factor);
+    }
+}
+const multiples100 = multiplesFactory(100);
+console.log(multiples100(numbers).forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
+typeof(multiples100);
 /*********************************************/
 
 
