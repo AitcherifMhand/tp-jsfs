@@ -55,7 +55,7 @@ console.log(multiples(7,numbers).forEach((elt,i,array) => console.log(`${i} -->$
 
 //question 3
 const multiples5=function(l){
-    return l.map(elt => elt*5);
+    return multiples(5,l);
 }
 console.log(multiples5(numbers).forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
 //question 4
@@ -72,7 +72,12 @@ typeof(multiples100);
 
 /********** EXERCICE 3 ***********************/
 console.log(` *** EXERCICE 3 *** `);
-
+//question1
+const capitalize = function(word){
+        return word[0].toUpperCase()+word.substring(1);
+};
+console.log(capitalize('mhand'));
+console.log(capitalize('timoleon'));
 
 /*********************************************/
 
