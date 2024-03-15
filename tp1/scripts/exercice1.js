@@ -33,6 +33,7 @@ const persons = [ {name : 'timoleon', age : 12 }, {name : 'bilbo', age : 111 }, 
 numbers.forEach((elt,i,array) => console.log(`${i} -->${elt}`));
 persons.forEach((elt)=> console.log(elt.name+' a '+elt.age+' ans '));
 const myForEach=function(array,func){
+    let result=[]
     for(let i in array){
        func(array[i],i,array);
     }
@@ -84,8 +85,9 @@ console.log(majuscules);
 //question3
 const myMap=function(array,func){
     for(let i in array){
-        func();
+        result.push(func(array[i],i,array));
      }
+     return result;
  };
 
 /*********************************************/
@@ -93,7 +95,14 @@ const myMap=function(array,func){
 
 /********** EXERCICE 4 ***********************/
 console.log(` *** EXERCICE 4 *** `);
-
+const inf5 =numbers.filter(p=> p<5)
+console.log(inf5.forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
+//question2 
+const createAcronym=function(Phrase){
+    const words=str.split(' ');
+    words.map(p => p=capitalize(p))
+    return 
+}
 
 /*********************************************/
 
