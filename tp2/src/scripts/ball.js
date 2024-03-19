@@ -6,17 +6,41 @@ import ballImgSrc from './assets/images/ball.png';
 export default class Ball {
 
 	static BALL_WIDTH = 48;
-
-  constructor() {
+   x;
+   y;
+   deltaX;
+   deltaY;
+   image;
+  constructor(x, y, deltaX = 3, deltaY = -2) {
     // A COMPLETER...
     this.image = this.#createImage(ballImgSrc);
+    this.x=x;
+    this.y=y;
+    this.deltaX=deltaX;
+    this.deltaY=deltaY;
   }
 
   /* draw this ball, using the given drawing 2d context */
   draw(context) {
-    alert('vous devez coder la méthode draw() de Ball');
+    context.drawImage(this.image, this.x,this.y);
+    context.fillStyle = "rgb(200,200,255)";
   }
+  move(canvas){
+    const newX = this.x + this.deltaX;
+    const newY = this.y + this.deltaY;
+    if (newX >= 0 && newX + Ball.BALL_WIDTH <= canvas.width) {
+      this.x = newX;
+    } else {
+      this.deltaX *= -1;
+    }
 
+    if (newY >= 0 && newY + Ball.BALL_WIDTH <= canvas.height) {
+      this.y = newY;
+    } else {
+      this.deltaY *= -1;
+    }
+    
+  }
 
   /* crée l'objet Image à utiliser pour dessiner cette balle */
   #createImage(imageSource) {
