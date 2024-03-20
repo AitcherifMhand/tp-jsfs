@@ -41,6 +41,21 @@ export default class Ball {
     }
     
   }
+  collisionWith(obstacle){
+    const ballTopLeftX = this.x;
+    const ballTopLeftY = this.y;
+    const ballBottomRightX = this.x + Ball.BALL_WIDTH;
+    const ballBottomRightY = this.y + Ball.BALL_WIDTH;
+    const obstacleTopLeftX = obstacle.x;
+    const obstacleTopLeftY = obstacle.y;
+    const obstacleBottomRightX = obstacle.x + obstacle.width;
+    const obstacleBottomRightY = obstacle.y + obstacle.height;
+    const P1X = Math.max(ballTopLeftX, obstacleTopLeftX);
+    const P1Y = Math.max(ballTopLeftY, obstacleTopLeftY);
+    const P2X = Math.min(ballBottomRightX, obstacleBottomRightX);
+    const P2Y = Math.min(ballBottomRightY, obstacleBottomRightY);
+    return P1X < P2X && P1Y < P2Y;
+  }
 
   /* crée l'objet Image à utiliser pour dessiner cette balle */
   #createImage(imageSource) {

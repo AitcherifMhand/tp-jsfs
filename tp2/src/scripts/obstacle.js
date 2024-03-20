@@ -2,7 +2,6 @@ import Ball from './ball';
 
 /* TYPE Obstacle */
 export default class Obstacle{
-    canvas;
     height;
     width;
     x;
@@ -11,10 +10,12 @@ export default class Obstacle{
         this.x=x;
         this.y=y;
         this.width = width;
-    this.height = height;
+        this.height = height;
     }
     draw(){
         context.fillRect(this.canvas, this.x,this.y);
         context.fillRect(40, 200, 100, 100);
     }
+    
+
 }
