@@ -1,6 +1,6 @@
 
 import Ball from './ball';           // peut être commenté après la Ex1 Q2 faite
-import Animation from './animation';
+import AnimationWithObstacle from './AnimationWithObstacle';
 import Obstacle from './obstacle';
 
 import './assets/style/style-balles.css';
@@ -15,9 +15,10 @@ const init = () => {
   //document.getElementById("stopStartBall").addEventListener("click", () => ball.draw(canvas.getContext('2d'))  );
 
   //décommenter les deux lignes suivantes à partir la question Ex1 Q4
-  const animation = new Animation(canvas);
+  const obstacle = new Obstacle(20, 20, 10, 50,canvas);
+  const animation = new AnimationWithObstacle(obstacle,canvas);
   document.getElementById("addBall").addEventListener("click", () => animation.addBall()  );
-  document.getElementById("stopStartBall").addEventListener("click", () => animation.startAndStop()  );
+  document.getElementById("stopStartBall").addEventListener("click", () => animation.startAndStop());
   
 }
 
