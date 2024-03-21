@@ -84,12 +84,14 @@ const majuscules=persons.map(p => p.name=capitalize(p.name));
 console.log(majuscules);
 //question3
 const myMap=function(array,func){
+    const result = [];
     for(let i in array){
         result.push(func(array[i],i,array));
      }
      return result;
  };
-
+ console.log("Question 4:")
+ console.log(myMap(persons, p => capitalize(p.name)));
 /*********************************************/
 
 
@@ -97,13 +99,14 @@ const myMap=function(array,func){
 console.log(` *** EXERCICE 4 *** `);
 const inf5 =numbers.filter(p=> p<5)
 console.log(inf5.forEach((elt,i,array) => console.log(`${i} -->${elt}`)));
-//question2 
+//question3 
 const createAcronym=function(Phrase){
-    const words=str.split(' ');
-    words.map(p => p=capitalize(p))
-    return 
+    const words=Phrase.split(' ').filter(word => word.length > 3).map(p => p=p[0].toUpperCase()).join('');
+    return words;
 }
 
+console.log(createAcronym('formations en informatique de lille'));    
+console.log(createAcronym('société nationale des chemins de fer français'));
 /*********************************************/
 
 /********** EXERCICE 5 ***********************/
