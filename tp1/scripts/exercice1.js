@@ -124,7 +124,8 @@ const max=function(number1,number2){
     return Math.max(number1,number2);
 }
 const maxNumber=function(Maxnumbers){
-    return 
+    const Max= Maxnumbers.reduce((accumulator, currentValue) => max(accumulator , currentValue));
+    return Max;
 
 }
 console.log(maxNumber(numbers));
