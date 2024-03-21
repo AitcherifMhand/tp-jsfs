@@ -129,6 +129,13 @@ const maxNumber=function(Maxnumbers){
 
 }
 console.log(maxNumber(numbers));
+console.log(`Question 3`);
+const maxNumber2=function(Maxnumbers){
+    const Max=Math.max(...Maxnumbers) ;
+    return Max;
+
+}
+console.log(maxNumber2(numbers));
 /*********************************************/
 
 /********** EXERCICE 6 ***********************/
