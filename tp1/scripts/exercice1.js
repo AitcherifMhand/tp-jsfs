@@ -136,6 +136,15 @@ const maxNumber2=function(Maxnumbers){
 
 }
 console.log(maxNumber2(numbers));
+console.log(`Question 4`);
+const sumNumber=function(...Maxnumbers){
+    let sum=0;
+    const Max=Maxnumbers.reduce((accumulator, currentValue) => accumulator + currentValue.length,
+    sum);
+    return Max;
+
+}
+console.log(sumNumber(numbers));
 /*********************************************/
 
 /********** EXERCICE 6 ***********************/
