@@ -111,8 +111,23 @@ console.log(createAcronym('société nationale des chemins de fer français'));
 
 /********** EXERCICE 5 ***********************/
 console.log(` *** EXERCICE 5 *** `);
+const nbLetters=function(Phrase){
+    let sum=0;
+    const arr=Phrase.split(' ').reduce((accumulator, currentValue) => accumulator + currentValue.length,
+    sum);
+    return arr;
+}
+const FIL = "Formations en Informatique de Lille";
+console.log(nbLetters(FIL));
+console.log(`Question 2`);
+const max=function(number1,number2){
+    return Math.max(number1,number2);
+}
+const maxNumber=function(Maxnumbers){
+    return 
 
-
+}
+console.log(maxNumber(numbers));
 /*********************************************/
 
 /********** EXERCICE 6 ***********************/
