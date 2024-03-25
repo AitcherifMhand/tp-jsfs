@@ -12,7 +12,7 @@ export default class Game {
     this.context = canvas.getContext('2d');
    }
    animate(){
-      this.greedy.move(this.canvas);
+   this.greedy.move(this.canvas);
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.greedy.draw(this.context);
     this.animation = requestAnimationFrame(() => this.animate());
@@ -20,7 +20,6 @@ export default class Game {
     }
     startAndStop() {
       if (this.animation) {
-        cancelAnimationFrame(this.animation);
         this.animation = null;
       } else {
         this.animate();

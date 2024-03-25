@@ -9,11 +9,10 @@ export default class Greedy extends gameObject {
     lives;
     pts;
     constructor(canvas) {
-       super(GreedyImgSrc,15,15,5,5);
+       super(GreedyImgSrc,(canvas.width / 2),(canvas.height / 2),5,5);
        this.#canvas = canvas;
        this.lives=3;
        this.pts=0;
-       // à compléter
     }
     draw(context) {
         context.drawImage(this.image, this.x,this.y);
