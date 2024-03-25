@@ -20,20 +20,10 @@ export default class gameObject{
      context.drawImage(this.image, this.x,this.y);
      context.fillStyle = "rgb(200,200,255)";
    }
-   move(canvas){
-     const newX = this.x + this.deltaX;
-     const newY = this.y + this.deltaY;
-     if (newX >= 0 && newX + Ball.BALL_WIDTH <= canvas.width) {
-       this.x = newX;
-     } else {
-       this.deltaX *= -1;
-     }
- 
-     if (newY >= 0 && newY + Ball.BALL_WIDTH <= canvas.height) {
-       this.y = newY;
-     } else {
-       this.deltaY *= -1;
-     }
-     
-   }
+   get width() {
+    return this.image.width;
+  }
+  get height() {
+    return this.image.height;
+  }
 }

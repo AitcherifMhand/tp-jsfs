@@ -3,17 +3,21 @@ import GreedyImgSrc from './assets/images/greedy.png';
 export default class Greedy extends gameObject {
 
     #canvas;
+    static GREEDY_WIDTH = 48;
     // à compléter
     greedy;
     lives;
     pts;
     constructor(canvas) {
-       super(GreedyImgSrc,20,20,5,5);
+       super(GreedyImgSrc,15,15,5,5);
        this.#canvas = canvas;
        this.lives=3;
        this.pts=0;
        // à compléter
     }
+    draw(context) {
+        context.drawImage(this.image, this.x,this.y);
+      }
     ScoreCounter(){
         if(fruitCollision){
             this.pts+=100;
@@ -24,6 +28,22 @@ export default class Greedy extends gameObject {
             this.lives-=1;
         }
     }
+    move(canvas){
+        const newX = this.x + this.deltaX;
+        const newY = this.y + this.deltaY;
+        if (newX >= 0 && newX + this.GREEDY_WIDTH <= canvas.width) {
+          this.x = newX;
+        } else {
+          this.deltaX *= -1;
+        }
+    
+        if (newY >= 0 && newY + this.GREEDY_WIDTH <= canvas.height) {
+          this.y = newY;
+        } else {
+          this.deltaY *= -1;
+        }
+        
+      }
  }
  
  
