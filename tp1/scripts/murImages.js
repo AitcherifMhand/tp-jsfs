@@ -10,8 +10,11 @@
  *    sur l'input #filtre
  */
 const init = () => {
+  const mur = document.getElementById('mur');
   // création et ajout des images dans #mur
-
+  const images= dataImages.map( data => createImage(data) );
+  images.forEach( imageElement => imageElement.addEventListener('mouseover', details ));
+  images.forEach( imageElement => mur.appendChild(imageElement));
   // gestion de #filtre
   const filtre = document.getElementById('filtre');
   filtre.value = '';

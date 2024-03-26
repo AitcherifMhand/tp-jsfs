@@ -1,5 +1,6 @@
 import gameObject from './gameObject.js'
 import GreedyImgSrc from './assets/images/greedy.png';
+ 
 export default class Greedy extends gameObject {
 
     #canvas;
