@@ -52,5 +52,18 @@ const details = event => {
 *   On ne s'occupe pas de la casse des caractères (minuscules ou majuscules) lors du filtrage.
 */
 const filtreImages = event => {
+const texteFiltre = event.target.value.toLowerCase();
+const images = document.querySelectorAll('div#mur img');
+const displayStates = Array.from(images).map(imageElement => {
+    if (imageElement.title.toLowerCase().includes(texteFiltre)) {
+        return 'initial';
+    } else {
+        return 'none';
+    }
+});
+
+images.forEach((imageElement, index) => {
+    imageElement.style.display = displayStates[index];
+});
 
 }
