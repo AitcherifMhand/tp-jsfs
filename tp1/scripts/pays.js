@@ -1,11 +1,13 @@
 const numberFormatter = new Intl.NumberFormat();
 
 dataPays.forEach( pays => pays.toString = function() { return `${this.nom} : ${this.population} hab., ${this.superficie}km², ${this.PIB} milliardsUS$` } );
-
+for (let i = 0 ; i < 5; i ++) {
+  console.log(`${dataPays[i]}`);
+}
 /****  QUESTION 2 *****/
 console.log(' *** QUESTION 2 ***');
 
-const populationTotale = -1;
+const populationTotale = dataPays.reduce((sum,p) =>sum+p.population,0);
 
 console.log(`population totale : ${numberFormatter.format(populationTotale)}`);
 /***********************/
@@ -13,7 +15,12 @@ console.log(`population totale : ${numberFormatter.format(populationTotale)}`);
 
 /****  QUESTION 3 *****/
 console.log(' *** QUESTION 3 ***');
-
+const findData = function(pays) {
+    return dataPays.find(function(country) {
+      return country.nom === pays;
+    });
+  };
+ console.log(findData('France').toString());
 /***********************/
 
 
