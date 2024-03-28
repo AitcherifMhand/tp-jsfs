@@ -53,6 +53,8 @@ densites.forEach(p => console.log(p));
 
 /****  QUESTION 6 *****/
 console.log(' *** QUESTION 6 ***');
-
-
+const nbHabPIBHab = dataPays
+    .filter(country => (country.PIB / country.population) < 10000)
+    .reduce((totalHabitants, country) => totalHabitants + country.population, 0);
+console.log(numberFormatter.format(nbHabPIBHab));
 /***********************/
