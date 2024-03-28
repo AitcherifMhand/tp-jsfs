@@ -38,7 +38,16 @@ console.log(`10 plus peuplés : ${dixpluspeuples}`);
 
 /****  QUESTION 5 *****/
 console.log(' *** QUESTION 5 ***');
+const densites = dataPays
+    .map(country => ({ 
+        nom: country.nom, 
+        densite: (country.population / country.superficie).toFixed(2) 
+    }))
+    .filter(country => country.densite > 1000)
+    .sort((c1, c2) => c2.densite - c1.densite)
+    .map(country => `${country.nom} : ${country.densite} hab/km²`);
 
+densites.forEach(p => console.log(p));
 /***********************/
 
 
