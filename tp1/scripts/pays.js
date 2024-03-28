@@ -26,8 +26,12 @@ const findData = function(pays) {
 
 /****  QUESTION 4 *****/
 console.log(' *** QUESTION 4 ***');
-const dixpluspeuples = [];
-
+const dixpluspeuples =
+    dataPays
+        .slice()
+        .sort((country1, country2) => country2.population - country1.population)
+        .slice(0, 10)
+        .map(country => country.nom);
 console.log(`10 plus peuplés : ${dixpluspeuples}`);
 /***********************/
 
