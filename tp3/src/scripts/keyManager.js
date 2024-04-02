@@ -78,45 +78,5 @@ export default class KeyManager {
    noKeyPressed() {
       return ! this.oneKeyPressed();
    }
-   bindKeyEvents() {
-      window.addEventListener('keydown', (event) => this.keyDownHandler(event));
-      window.addEventListener('keyup', (event) => this.keyUpHandler(event));
-   }
-   keyDownHandler(event) {
-      switch(event.key) {
-         case 'ArrowLeft':
-            this.keyManager.leftPressed();
-            break;
-         case 'ArrowRight':
-            this.keyManager.rightPressed();
-            break;
-         case 'ArrowUp':
-            this.keyManager.upPressed();
-            break;
-         case 'ArrowDown':
-            this.keyManager.downPressed();
-            break;
-         default:
-            break;
-      }
-   }
-
-   keyUpHandler(event) {
-      switch(event.key) {
-         case 'ArrowLeft':
-            this.keyManager.leftReleased();
-            break;
-         case 'ArrowRight':
-            this.keyManager.rightReleased();
-            break;
-         case 'ArrowUp':
-            this.keyManager.upReleased();
-            break;
-         case 'ArrowDown':
-            this.keyManager.downReleased();
-            break;
-         default:
-            break;
-      }
-   }
+   
 }

@@ -19,11 +19,11 @@ const init = () => {
   const animation = new AnimationWithObstacle(obstacle,canvas);
   document.getElementById("addBall").addEventListener("click", () => animation.addBall()  );
   document.getElementById("stopStartBall").addEventListener("click", () => animation.startAndStop());
-  
+  window.addEventListener('keydown', animation.keyDownActionHandler.bind(animation))
+
 }
 
 window.addEventListener("DOMContentLoaded",init);
-
 
 //
 console.log('le bundle a été généré');

@@ -1,9 +1,11 @@
 import Greedy from "./greedy";
+import Fruit from "./fruit";
 import KeyManager from './keyManager.js';
 export default class Game {
    greedy;
    #canvas;
    keyManager;
+   fruits=[];
    // à compléter
 
    constructor(canvas) {
@@ -13,27 +15,32 @@ export default class Game {
       this.animation=null;
     this.context = canvas.getContext('2d');
    }
-
+   addFruit() {
+      const x = this.alea(this.#canvas.width);
+      const y = this.alea(this.#canvas.height);
+      this.fruits.push(new Fruit(this.#canvas,x,y));
+    }
+    alea(n) {
+      return Math.floor(Math.random() * n);
+    }
+    
    animate(){
-      const { left, right, up, down } = this.keyManager;
-      if (left) {
-         this.greedy.deltaX = -5;
-      } else if (right) {
-         this.greedy.deltaX = 5;
-      } else {
-         this.greedy.deltaX = 0;
-      }
-      if (up) {
-         this.greedy.deltaY = -5;
-      } else if (down) {
-         this.greedy.deltaY = 5;
-      } else {
-         this.greedy.deltaY = 0;
-      }
-
+      const duration = 8000; 
+      const interval = 1000; 
+      let elapsedTime = 0;
+      const timerId = setInterval(() => {
+  this.addFruit();
+  this.fruits.forEach(fruit => fruit.draw(this.context));
+  elapsedTime += interval;
+  if (elapsedTime >= duration) {
+    clearInterval(timerId);
+    context.clearRect(0, 0, this.#canvas.width, this.#canvas.height); // Clear canvas after 8 seconds
+  }
+}, interval);
       this.greedy.move(this.#canvas);
       this.context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
       this.greedy.draw(this.context);
+      this.fruits.forEach(ball => fruit.draw(this.context));
       this.animation = requestAnimationFrame(() => this.animate());
     }
     startAndStop() {
@@ -43,8 +50,22 @@ export default class Game {
         this.animate();
     }
   }
+  keyDownActionHandler(event) {
+   switch (event.key) {
+       case "ArrowLeft":
+       case "Left":
+           this.keyManager.leftPressed();
+           break;
+       case "ArrowRight":
+       case "Right":
+           this.keyManager.rightPressed();
+           break;
+       default: return;
+   }
+   event.preventDefault();
+}
    /** donne accès au canvas correspondant à la zone de jeu */
-   get canvas() {
+   get #canvas() {
       return this.#canvas;
    }
 }
