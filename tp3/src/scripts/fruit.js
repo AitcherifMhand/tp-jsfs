@@ -1,17 +1,17 @@
 import gameObject from './gameObject.js';
-import AnanasImgSrc from './assets/images/ananas.png';
-import PommeImgSrc from './assets/images/pomme.png';
-import CitronImgSrc from './assets/images/citron.png';
-export default class fruit extends gameObject {$
-    #canvas;
-    static FRUIT_WIDTH = 48;
-    fruit;
-    ImgSrc;
-    static array=[AnanasImgSrc,PommeImgSrc,CitronImgSrc];
-    constructor(canvas,x,y) {
-       super(array[Math.floor(Math.random() * textArray.length)],x,y,0,0);
-       this.#canvas = canvas;
-    }
+const FRUIT_IMAGES = [
+  'assets/images/ananas64.png',
+  'assets/images/citro64.png',
+  'assets/images/pomme64.png'
+];
+
+export default class Fruit extends gameObject {
+  constructor() {
+      const randomImageSrc = FRUIT_IMAGES[Math.floor(Math.random() * FRUIT_IMAGES.length)];
+      super(randomImageSrc,Math.random() * canvas.width,Math.random() * canvas.height,0,0);
+     
+  }
+
     draw(context) {
         context.drawImage(this.image, this.x,this.y);
       }
@@ -29,4 +29,5 @@ export default class fruit extends gameObject {$
         return p1x < p2x && p1y < p2y
       
       }
-}
+    }
+  
