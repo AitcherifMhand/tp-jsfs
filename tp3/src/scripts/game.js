@@ -9,11 +9,13 @@ export default class Game {
    // à compléter
 
    constructor(canvas) {
-      this.#canvas = canvas;
+      this.#canvas =canvas;
       this.keyManager = new KeyManager();
       this.greedy= new Greedy(this.#canvas);
       this.animation=null;
-    this.context = canvas.getContext('2d');
+      this.context = canvas.getContext('2d');
+      document.addEventListener('keydown', this.keyDownActionHandler.bind(this));
+      document.addEventListener('keyup', this.keyUpActionHandler.bind(this));
    }
    addFruit() {
       const x = this.alea(this.#canvas.width);
@@ -24,32 +26,21 @@ export default class Game {
       return Math.floor(Math.random() * n);
     }
     
-   animate(){
-      const duration = 8000; 
-      const interval = 1000; 
-      let elapsedTime = 0;
-      const timerId = setInterval(() => {
-  this.addFruit();
-  this.fruits.forEach(fruit => fruit.draw(this.context));
-  elapsedTime += interval;
-  if (elapsedTime >= duration) {
-    clearInterval(timerId);
-    context.clearRect(0, 0, this.#canvas.width, this.#canvas.height); // Clear canvas after 8 seconds
-  }
-}, interval);
-      this.greedy.move(this.#canvas);
-      this.context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
-      this.greedy.draw(this.context);
-      this.fruits.forEach(ball => fruit.draw(this.context));
-      this.animation = requestAnimationFrame(() => this.animate());
+    animate(){
+      this.greedy.move(this.canvas);
+    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.greedy.draw(this.context);
+    this.animation = requestAnimationFrame(() => this.animate());
     }
     startAndStop() {
       if (this.animation) {
+        cancelAnimationFrame(this.animation);
         this.animation = null;
       } else {
         this.animate();
     }
   }
+
   keyDownActionHandler(event) {
     switch (event.key) {
         case "ArrowLeft":
@@ -101,8 +92,13 @@ export default class Game {
     event.preventDefault();
    }
    /** donne accès au canvas correspondant à la zone de jeu */
-   get #canvas() {
+   get canvas() {
       return this.#canvas;
+   }
+   draw() {
+      const ctx = this.#canvas.getContext('2d');
+      ctx.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
+      this.greedy.draw(ctx);
    }
 }
 

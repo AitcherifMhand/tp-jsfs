@@ -4,21 +4,18 @@ export default class gameObject{
     deltaX;
     deltaY;
     image;
-   constructor(imageSrc,x,y,deltaX,deltaY) {
+   constructor(imageSrc,x,y) {
      this.image = this.#createImage(imageSrc);
      this.x=x;
      this.y=y;
-     this.deltaX=deltaX;
-     this.deltaY=deltaY;
    }
    #createImage(imageSource) {
-    const newImg = new Image();
+    let newImg = new Image();
     newImg.src = imageSource;
     return newImg;
 }
    draw(context) {
      context.drawImage(this.image, this.x,this.y);
-     context.fillStyle = "rgb(200,200,255)";
    }
    get width() {
     return this.image.width;
