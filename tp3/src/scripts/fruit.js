@@ -1,20 +1,16 @@
 import gameObject from './gameObject.js';
-const FRUIT_IMAGES = [
-  'assets/images/ananas64.png',
-  'assets/images/citro64.png',
-  'assets/images/pomme64.png'
-];
+import AnanasImgSrc from './assets/images/ananas.png';
+import CitronImgSrc from './assets/images/citron.png';
+import PommeImgSrc from './assets/images/pomme.png';
 
 export default class Fruit extends gameObject {
-  constructor() {
-      const randomImageSrc = FRUIT_IMAGES[Math.floor(Math.random() * FRUIT_IMAGES.length)];
-      super(randomImageSrc,Math.random() * canvas.width,Math.random() * canvas.height,0,0);
+  static FRUIT_WIDTH = 48;
+  constructor(canvas) {
+    const FRUIT_IMAGES = [AnanasImgSrc, CitronImgSrc,PommeImgSrc];
+    const randomImageSrc = FRUIT_IMAGES[Math.floor(Math.random() * FRUIT_IMAGES.length)];
+    super(randomImageSrc,Math.random() * (canvas.width - Fruit.FRUIT_WIDTH),Math.random() * (canvas.height -Fruit.FRUIT_WIDTH),0,0);
      
   }
-
-    draw(context) {
-        context.drawImage(this.image, this.x,this.y);
-      }
       collisionWith(obstacle){
         const p1x = Math.max(this.x, obstacle.x);
         const p1y = Math.max(this.y, obstacle.y);

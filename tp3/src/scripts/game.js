@@ -6,6 +6,7 @@ export default class Game {
    #canvas;
    keyManager;
    fruits=[];
+   timer
    // à compléter
 
    constructor(canvas) {
@@ -18,28 +19,60 @@ export default class Game {
       document.addEventListener('keyup', this.keyUpActionHandler.bind(this));
    }
    addFruit() {
-      const x = this.alea(this.#canvas.width);
-      const y = this.alea(this.#canvas.height);
-      this.fruits.push(new Fruit(this.#canvas,x,y));
+      this.timer = setInterval(() => {
+         const fruit = new Fruit(this.#canvas);
+         this.fruits.push(fruit);
+         setTimeout(() => {
+             const index = this.fruits.indexOf(fruit);
+             if (index !== -1) {
+                 this.fruits.splice(index, 1);
+             }
+         }, 8000);
+     }, 1000);
     }
+    
     alea(n) {
       return Math.floor(Math.random() * n);
     }
     
     animate(){
-      this.greedy.move(this.canvas);
+   this.greedy.move(this.canvas);
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.greedy.draw(this.context);
-    this.animation = requestAnimationFrame(() => this.animate());
+    this.animation = requestAnimationFrame(this.update.bind(this));
     }
     startAndStop() {
       if (this.animation) {
         cancelAnimationFrame(this.animation);
+        clearInterval(this.timer);
+        this.fruits=[];
         this.animation = null;
       } else {
+         this.addFruit();
         this.animate();
     }
   }
+  update() {
+   const context = this.#canvas.getContext('2d');
+   context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
+   
+   
+   if (this.keyManager.left) this.greedy.moveLeft();
+   if (this.keyManager.right) this.greedy.moveRight();
+   if (this.keyManager.up) this.greedy.moveUp();
+   if (this.keyManager.down) this.greedy.moveDown();
+   
+   this.greedy.move(this.#canvas);
+   this.greedy.stop();
+   this.greedy.draw(context);
+
+   this.fruits.forEach(fruit => fruit.draw(context));
+      this.greedy.move(this.#canvas, this.keyManager);
+      
+      
+      this.animation = requestAnimationFrame(this.update.bind(this));
+      
+}
 
   keyDownActionHandler(event) {
     switch (event.key) {
@@ -96,9 +129,9 @@ export default class Game {
       return this.#canvas;
    }
    draw() {
-      const ctx = this.#canvas.getContext('2d');
-      ctx.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
-      this.greedy.draw(ctx);
+      const context = this.#canvas.getContext('2d');
+      context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
+      this.greedy.draw(context);
    }
 }
 
