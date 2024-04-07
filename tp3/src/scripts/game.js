@@ -51,19 +51,55 @@ export default class Game {
     }
   }
   keyDownActionHandler(event) {
-   switch (event.key) {
+    switch (event.key) {
+        case "ArrowLeft":
+        case "Left":
+            this.keyManager.leftPressed();
+            break;
+        case "ArrowRight":
+        case "Right":
+            this.keyManager.rightPressed();
+            break;
+            
+        case "ArrowUp":
+        case "Up":
+             this.keyManager.upPressed();
+             break;
+             
+        case "ArrowDown":
+        case "Down":
+            this.keyManager.downPressed();
+            break;
+        default: return;
+    }
+    event.preventDefault();
+   }
+   
+   keyUpActionHandler(event) {
+    switch (event.key) {
        case "ArrowLeft":
        case "Left":
-           this.keyManager.leftPressed();
-           break;
+          this.keyManager.leftReleased();
+          break;
        case "ArrowRight":
        case "Right":
-           this.keyManager.rightPressed();
+          this.keyManager.rightReleased();
+          break;
+          
+          
+       case "ArrowUp":
+       case "Up":
+           this.keyManager.upReleased();
            break;
+             
+       case "ArrowDown":
+       case "Down":
+          this.keyManager.downReleased();
+          break;
        default: return;
+    }
+    event.preventDefault();
    }
-   event.preventDefault();
-}
    /** donne accès au canvas correspondant à la zone de jeu */
    get #canvas() {
       return this.#canvas;

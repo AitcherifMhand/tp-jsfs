@@ -44,7 +44,7 @@ export default class Greedy extends gameObject {
         }
         
       }
-    }
+    
     handleMoveKeys(keyManager) {
        this.stopMoving();    // on réinitialise les déplacements
        if (keyManager.left)  // touche flèche gauche pressée ?
@@ -57,6 +57,7 @@ export default class Greedy extends gameObject {
           this.moveDown();
     }
 
- }
+  }
+
  
  
