@@ -1,12 +1,15 @@
 import Greedy from "./greedy";
 import Fruit from "./fruit";
 import KeyManager from './keyManager.js';
+import Hungry from './Hungry';
 export default class Game {
    greedy;
    #canvas;
    keyManager;
    fruits=[];
-   timer
+   hungries = [];
+   timer;
+   gameOver;
    // à compléter
 
    constructor(canvas) {
@@ -17,6 +20,8 @@ export default class Game {
       this.context = canvas.getContext('2d');
       document.addEventListener('keydown', this.keyDownActionHandler.bind(this));
       document.addEventListener('keyup', this.keyUpActionHandler.bind(this));
+      this.hungries.push(new Hungry(canvas));
+      this.gameOver=false;
    }
    addFruit() {
       this.timer = setInterval(() => {
@@ -42,13 +47,15 @@ export default class Game {
     this.animation = requestAnimationFrame(this.update.bind(this));
     }
     startAndStop() {
-      if (this.animation) {
+      if (this.gameOver) {
         cancelAnimationFrame(this.animation);
         clearInterval(this.timer);
         this.fruits=[];
+        this.gameOver = false;
         this.animation = null;
       } else {
-         this.addFruit();
+        this.gameOver = true;
+        this.addFruit();
         this.animate();
     }
   }
@@ -128,6 +135,7 @@ export default class Game {
    get canvas() {
       return this.#canvas;
    }
+   
    draw() {
       const context = this.#canvas.getContext('2d');
       context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
