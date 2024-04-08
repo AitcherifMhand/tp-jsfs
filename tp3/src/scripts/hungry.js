@@ -7,32 +7,21 @@ export default class hungry extends gameObject {
     static HUNGRY_WIDTH = 48;
     // à compléter
     hungry;
-    lives;
-    pts;
+    target = null;
+    fruits; 
     constructor(canvas) {
-       super(HungryImgSrc,(canvas.width / 2),(canvas.height / 2),5,5);
+       super(HungryImgSrc,Math.random() * canvas.width,Math.random() * canvas.height);
        this.#canvas = canvas;
-       this.lives=3;
-       this.pts=0;
+       this.fruits=0;
     }
     draw(context) {
         context.drawImage(this.image, this.x,this.y);
       }
     move(canvas){
-        const newX = this.x + this.deltaX;
-        const newY = this.y + this.deltaY;
-        if (newX >= 0 && newX + this.HUNGRY_WIDTH <= canvas.width) {
-          this.x = newX;
-        } else {
-          this.deltaX *= -1;
-        }
-    
-        if (newY >= 0 && newY + this.HUNGRY_WIDTH <= canvas.height) {
-          this.y = newY;
-        } else {
-          this.deltaY *= -1;
-        }
-        
+      if (this.targetFruit) {
+        this.x += this.deltaX;
+        this.y += this.deltaY;
+      }  
       }
       
       collision(other) {
@@ -40,6 +29,49 @@ export default class hungry extends gameObject {
                this.x + this.width > other.x &&
                this.y < other.y + other.height &&
                this.y + this.height > other.y;
+      }
+      lookFoTarget(fruit) {
+        this.target = fruit;
+        if (!fruit) {
+          this.deltaX = 0;
+          this.deltaY = 0;
+        } else {
+          const dx = fruit.x - this.x;
+          const dy = fruit.y - this.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance !== 0) {
+            this.deltaX = (dx / distance) * 2;
+            this.deltaY = (dy / distance) * 2;
+        } else {
+            this.deltaX = 0;
+            this.deltaY = 0;
+        }
+        }
+      }
+      FruitCpt() {
+        this.fruits++;
+        if (this.fruits >= 7) {
+          this.fruits = 0;
+          return true;
+        }
+        return false;
+      }
+      chooseTarget(fruits, greedy) {
+        if (fruits.length === 0) {
+          this.lookFoTarget(greedy); 
+        } else {
+          const sortedFruits = fruits.map(fruit => {
+              const dx = fruit.x - this.x;
+              const dy = fruit.y - this.y;
+              return {
+                  fruit,
+                  distance: Math.sqrt(dx * dx + dy * dy)
+              };
+          }).sort((a, b) => a.distance - b.distance);
+          
+          this.lookFoTarget(sortedFruits[0].fruit);        
+          
+        }
       }
     }
     
