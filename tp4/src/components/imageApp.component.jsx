@@ -1,34 +1,46 @@
 import '../assets/style/murImages.css';
-
+import React, { useState } from "react";
 import dataImages from "../data/dataImages.js"
 
 const ImageApp = () => {
-  const imageSrc = "../images/image5.jpg";
-  const imageText = "la plus belle....";
+  const [image, setImage] = useState("../images/image5.jpg");
+  const [text, setText] = useState("la plus belle....");
+  const imageChanged = (newImage, newText) => {
+    setImage(newImage);
+    setText(newText);
+  };
+
   return (
     <div>    
-    <ImageWall images={dataImages} />
-    <ImageDetails image={imageSrc} texte={imageText} />
+    <ImageWall images={dataImages}  imageChanged={imageChanged} />
+    <ImageDetails image={image} texte={text} />
     </div>
 
   );
 }
 const ImageWall = (props) => {
-  const { images } = props;
-  const imageElements = images.map((imageData) => (
-    <img key={imageData.image} src={imageData.image} alt={imageData.texte} title={imageData.texte} />
+  const { images, imageChanged } = props;
+  const handleImageMouseOver = (newImage, newText) => {
+    imageChanged(newImage, newText);
+  };
+  const imageElements = images.map((imageData, index) => (
+    <img 
+      key={index} 
+      src={imageData.image} 
+      alt={imageData.texte} 
+      onMouseOver={() => handleImageMouseOver(imageData.image, imageData.texte)} 
+    />
   ));
-
   return (
     <div id="mur">
       {imageElements}
     </div>
   );
-}
+}                       
 
 const ImageDetails = (props) => {
   const { image, texte } = props;
-
+ 
   return (
     <div id="details">
       <img src={image} alt={texte} />
