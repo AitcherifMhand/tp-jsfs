@@ -1,7 +1,7 @@
 import Greedy from "./greedy";
 import Fruit from "./fruit";
 import KeyManager from './keyManager.js';
-import Hungry from './Hungry';
+import Hungry from './hungry';
 export default class Game {
    greedy;
    #canvas;
@@ -61,23 +61,50 @@ export default class Game {
   }
   update() {
    const context = this.#canvas.getContext('2d');
-   context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
-   
-   
+   context.clearRect(0, 0, this.#canvas.width, this.#canvas.height); 
    if (this.keyManager.left) this.greedy.moveLeft();
    if (this.keyManager.right) this.greedy.moveRight();
    if (this.keyManager.up) this.greedy.moveUp();
-   if (this.keyManager.down) this.greedy.moveDown();
-   
+   if (this.keyManager.down) this.greedy.moveDown();  
    this.greedy.move(this.#canvas);
    this.greedy.stop();
    this.greedy.draw(context);
-
+   this.fruits = this.fruits.filter(fruit => {	
+      if (this.greedy.collision(fruit)) {
+          this.greedy.ScoreCounter();
+          document.getElementById('score').textContent = this.score;
+          return false; 
+      }
+      return true;
+  });
+  this.hungries.forEach((hungry, index) => {
+       hungry.chooseTarget(this.fruits, this.greedy);
+      hungry.move();
+      hungry.draw(context);
+      if (hungry.collision(this.greedy)) {
+          this.greedy.LivesCounter();
+          this.displayLives();
+          
+          if (this.lives <= 0) {
+              this.gameOver=true;
+          }    
+          
+          this.hungries.splice(index, 1);
+          this.hungries.push(new Hungry(this.#canvas));
+      }
+      this.fruits = this.fruits.filter(fruit => {
+          if (hungry.collision(fruit)) {
+              if (hungry.fruitCpt()) {
+                  this.hungries.push(new Hungry(this.#canvas));
+              }
+              return false;
+          }
+          return true;
+      });            
+  }); 
    this.fruits.forEach(fruit => fruit.draw(context));
-      this.greedy.move(this.#canvas, this.keyManager);
-      
-      
-      this.animation = requestAnimationFrame(this.update.bind(this));
+   this.greedy.move(this.#canvas, this.keyManager); 
+   this.animation = requestAnimationFrame(this.update.bind(this));
       
 }
 
@@ -141,6 +168,17 @@ export default class Game {
       context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
       this.greedy.draw(context);
    }
+   displayLives() {
+      const livesImages = document.querySelectorAll('#lifes img');
+      livesImages.forEach((img, index) => {
+         if (index < this.greedy.lives) {
+            img.style.visibility = 'visible';
+        } else {
+            img.style.visibility = 'hidden';
+        }
+      });
+ }
+ 
 }
 
 

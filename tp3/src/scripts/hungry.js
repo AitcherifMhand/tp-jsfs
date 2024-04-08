@@ -8,17 +8,16 @@ export default class hungry extends gameObject {
     // à compléter
     hungry;
     target = null;
-    fruits; 
+    fruitsCount=0; 
     constructor(canvas) {
        super(HungryImgSrc,Math.random() * canvas.width,Math.random() * canvas.height);
        this.#canvas = canvas;
-       this.fruits=0;
     }
     draw(context) {
         context.drawImage(this.image, this.x,this.y);
       }
     move(canvas){
-      if (this.targetFruit) {
+      if (this.target) {
         this.x += this.deltaX;
         this.y += this.deltaY;
       }  
@@ -48,10 +47,10 @@ export default class hungry extends gameObject {
         }
         }
       }
-      FruitCpt() {
-        this.fruits++;
-        if (this.fruits >= 7) {
-          this.fruits = 0;
+      fruitCpt() {
+        this.fruitsCount++;
+        if (this.fruitsCount >= 7) {
+          this.fruitsCount = 0;
           return true;
         }
         return false;

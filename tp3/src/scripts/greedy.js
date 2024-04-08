@@ -23,14 +23,10 @@ export default class Greedy extends gameObject {
         super.draw(context);
       }
     ScoreCounter(){
-        if(fruitCollision){
             this.pts+=100;
-        }
     }
-    LivesCounter(){
-        if(hungryCollision){
+    LivesCounter(){        
             this.lives-=1;
-        }
     }
     moveLeft(){ 
       this.deltaX = -5; 
