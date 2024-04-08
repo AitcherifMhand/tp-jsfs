@@ -5,7 +5,11 @@ import dataImages from "../data/dataImages.js"
 const ImageApp = () => {
 
   return (
-    <div>Image App</div>
+    <div>    
+    <ImageWall />
+    <ImageDetails />
+    </div>
+
   );
 }
 const ImageWall = () =>{
@@ -13,4 +17,12 @@ const ImageWall = () =>{
     <div id="mur">mur d'images</div>
   );
 }
-export default { ImageApp, ImageWall};
+const ImageDetails = () => {
+  return (
+    <div id="details">details</div>
+  );
+};
+
+export default ImageApp;
+
+
