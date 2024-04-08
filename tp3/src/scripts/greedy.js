@@ -1,6 +1,6 @@
 import gameObject from './gameObject.js';
 import GreedyImgSrc from './assets/images/greedy.png';
- 
+import KeyManager from "./keyManager";
 export default class Greedy extends gameObject {
 
     canvas;
@@ -45,20 +45,11 @@ export default class Greedy extends gameObject {
     this.deltaX = 0;
     this.deltaY = 0;
   }
-    move(canvas){
-        const newX = this.x + this.deltaX;
-        const newY = this.y + this.deltaY;
-        if (newX >= 0 && newX + this.GREEDY_WIDTH <= canvas.width) {
-          this.x = newX;
-        } else {
-          this.deltaX *= -1;
-        }
-    
-        if (newY >= 0 && newY + this.GREEDY_WIDTH <= canvas.height) {
-          this.y = newY;
-        } else {
-          this.deltaY *= -1;
-        }
+    move(canvas,KeyManager){
+      this.x = Math.max(0, Math.min(canvas.width - this.width, this.x + this.deltaX));
+      this.y = Math.max(0, Math.min(canvas.height - this.height, this.y + this.deltaY));
+  
+      this.stop();
         
       }
       collision(other) {
@@ -67,7 +58,22 @@ export default class Greedy extends gameObject {
            this.y < other.y + other.height &&
            this.y + this.height > other.y;
   }
-  
+    keyDownActionHandler(event) {
+    switch (event.key) {
+        case "ArrowLeft":
+            this.deltaX = -5; 
+            break;
+        case "ArrowRight":
+            this.deltaX = 5; 
+            break;
+        case "ArrowUp":
+            this.deltaY = -5; 
+            break;
+        case "ArrowDown":
+            this.deltaY = 5; 
+            break;
+    }
+}
     handleMoveKeys(keyManager) {
        this.stop();    
        if (keyManager.left)  

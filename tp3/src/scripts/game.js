@@ -17,7 +17,7 @@ export default class Game {
       this.keyManager = new KeyManager();
       this.greedy= new Greedy(this.#canvas);
       this.animation=null;
-      this.context = canvas.getContext('2d');
+      this.context = this.#canvas.getContext('2d');
       document.addEventListener('keydown', this.keyDownActionHandler.bind(this));
       document.addEventListener('keyup', this.keyUpActionHandler.bind(this));
       this.hungries.push(new Hungry(canvas));
@@ -41,10 +41,11 @@ export default class Game {
     }
     
     animate(){
-   this.greedy.move(this.canvas);
-    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.context.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
+        this.greedy.handleMoveKeys(this.keyManager);
+        this.greedy.move(this.#canvas);
     this.greedy.draw(this.context);
-    this.animation = requestAnimationFrame(this.update.bind(this));
+    this.animation = window.requestAnimationFrame(this.update.bind(this));
     }
     startAndStop() {
       if (this.gameOver) {

@@ -8,8 +8,6 @@ const init = () => {
    const canvas = document.getElementById("playfield");
    const game = new Game(canvas);
    document.getElementById("stopAndStartGame").addEventListener("click", () => game.startAndStop());
-   document.addEventListener('key',() => game.animate());
-   document.addEventListener('key',() => game.greedy.move());
 
 }
 
