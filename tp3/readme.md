@@ -28,5 +28,12 @@ tp3$  npm run dev-server
 ## Votre travail
 
 Expliquez ici comment exécuter votre projet. Vous pouvez également ajouter toute précision utile sur votre travail.
-
+### Execution de jeu :
+Dans le terminal Copiez-Collez les commandes suivantes:
+```bash
+npm install
+npm run build
+npm run dev-server
+```
+Les commandes de jeu sont les touches fleches **&uparrow;,&downarrow;,&leftarrow;,&rightarrow;,**
 ### Travail réalisé

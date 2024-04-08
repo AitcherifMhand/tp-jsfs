@@ -87,6 +87,7 @@ export default class Game {
           
           if (this.lives <= 0) {
               this.gameOver=true;
+              cancelAnimationFrame(this.animation)
           }    
           
           this.hungries.splice(index, 1);
