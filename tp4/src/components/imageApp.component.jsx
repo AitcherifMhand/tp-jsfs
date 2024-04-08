@@ -3,11 +3,12 @@ import '../assets/style/murImages.css';
 import dataImages from "../data/dataImages.js"
 
 const ImageApp = () => {
-
+  const imageSrc = "../images/image5.jpg";
+  const imageText = "la plus belle....";
   return (
     <div>    
     <ImageWall images={dataImages} />
-    <ImageDetails />
+    <ImageDetails image={imageSrc} texte={imageText} />
     </div>
 
   );
@@ -24,9 +25,15 @@ const ImageWall = (props) => {
     </div>
   );
 }
-const ImageDetails = () => {
+
+const ImageDetails = (props) => {
+  const { image, texte } = props;
+
   return (
-    <div id="details">details</div>
+    <div id="details">
+      <img src={image} alt={texte} />
+      <div className="legende">{texte}</div>
+    </div>
   );
 };
 
