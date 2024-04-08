@@ -6,15 +6,22 @@ const ImageApp = () => {
 
   return (
     <div>    
-    <ImageWall />
+    <ImageWall images={dataImages} />
     <ImageDetails />
     </div>
 
   );
 }
-const ImageWall = () =>{
+const ImageWall = (props) => {
+  const { images } = props;
+  const imageElements = images.map((imageData) => (
+    <img key={imageData.image} src={imageData.image} alt={imageData.texte} title={imageData.texte} />
+  ));
+
   return (
-    <div id="mur">mur d'images</div>
+    <div id="mur">
+      {imageElements}
+    </div>
   );
 }
 const ImageDetails = () => {
