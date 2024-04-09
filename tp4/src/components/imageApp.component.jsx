@@ -13,31 +13,29 @@ const ImageApp = () => {
 
   return (
     <div>    
-    <ImageWall images={dataImages}  imageChanged={imageChanged} />
+    <ImageWall images={dataImages.filter(image => image.texte.toLowerCase().includes(filterText.toLowerCase()))} />
     <ImageDetails image={image} texte={text} filterText={filterText} setFilterText={setFilterText} />
     </div>
 
   );
 }
 const ImageWall = (props) => {
-  const { images, imageChanged } = props;
-  const handleImageMouseOver = (newImage, newText) => {
-    imageChanged(newImage, newText);
-  };
+  const { images } = props;
+
   const imageElements = images.map((imageData, index) => (
     <img 
       key={index} 
       src={imageData.image} 
       alt={imageData.texte} 
-      onMouseOver={() => handleImageMouseOver(imageData.image, imageData.texte)} 
     />
   ));
+
   return (
     <div id="mur">
       {imageElements}
     </div>
   );
-}                       
+}                 
 
 const ImageDetails = (props) => {
   const { image, texte, filterText, setFilterText } = props;
