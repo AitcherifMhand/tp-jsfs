@@ -18,7 +18,7 @@ const ConvertAppV2 = () => {
     return (
         <div className='App'>
             <input 
-                type="text" 
+                type="float" 
                 value={euro} 
                 onChange={handleEuroChange} 
             />
@@ -26,7 +26,7 @@ const ConvertAppV2 = () => {
             {currenciesList.map(currency => (
                 <Currency 
                     key={currency.code} 
-                    euro={parseFloat(euro)} 
+                    euro={euro} 
                     {...currency} 
                 />
             ))}
@@ -35,7 +35,7 @@ const ConvertAppV2 = () => {
 }
 
 const Currency = ({ code, rate, symbol, euro }) => {
-    const convertedValue = (parseFloat(euro) * rate).toFixed(2);
+    const convertedValue = (euro * rate);
 
     return (
         <div className='currency'>
