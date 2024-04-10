@@ -1,30 +1,27 @@
 import '../assets/style/currency.css';
 import '../assets/style/app.css';
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import currencies from "../data/currencies.js";
 
 const ConvertAppV2 = () => {
     const [euro, setEuro] = useState("1");
     const [currenciesList, setCurrenciesList] = useState([]);
-    const inputRef = useRef(null);
 
     useEffect(() => {
         setCurrenciesList(currencies);
     }, []);
 
-    const handleButtonClick = () => {
-        setEuro(inputRef.current.value);
+    const handleEuroChange = (e) => {
+        setEuro(e.target.value);
     }
 
     return (
         <div className='App'>
             <input 
                 type="text" 
-                defaultValue={euro} 
-                ref={inputRef} 
+                value={euro} 
+                onChange={handleEuroChange} 
             />
-
-            <button onClick={handleButtonClick}>OK</button>
 
             {currenciesList.map(currency => (
                 <Currency 
