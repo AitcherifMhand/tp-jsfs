@@ -29,7 +29,7 @@ tp3$  npm run dev-server
 
 Expliquez ici comment exécuter votre projet. Vous pouvez également ajouter toute précision utile sur votre travail.
 ### Execution de jeu :
-Dans le terminal Copiez-Collez les commandes suivantes:
+Dans le terminal Copiez-Collez les commandes suivantes dans le dossier tp3/src:
 ```bash
 npm install
 npm run build
@@ -37,3 +37,7 @@ npm run dev-server
 ```
 Les commandes de jeu sont les touches fleches **&uparrow;,&downarrow;,&leftarrow;,&rightarrow;,**
 ### Travail réalisé
+
+Tout a été réalisé et fonctionne
+### Extensions
+Greedy peut gagner des vies supplementaires avec l'objet extralife sous forme d'un coeur qui apparait tout les 25 secondes

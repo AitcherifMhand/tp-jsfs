@@ -28,6 +28,9 @@ export default class Greedy extends gameObject {
     LivesCounter(){        
             this.lives-=1;
     }
+    newLifeCounter(){
+      this.lives+=1;
+    }
     moveLeft(){ 
       this.deltaX = -5; 
     }

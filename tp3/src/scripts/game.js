@@ -2,15 +2,17 @@ import Greedy from "./greedy";
 import Fruit from "./fruit";
 import KeyManager from './keyManager.js';
 import Hungry from './hungry';
+import Heart from "./extralife.js"
 export default class Game {
    greedy;
    #canvas;
    keyManager;
    fruits=[];
    hungries = [];
-   timer;
+   hearts=[];
+   FruitTimer;
+   HeartTimer;
    gameOver;
-   // à compléter
 
    constructor(canvas) {
       this.#canvas =canvas;
@@ -24,7 +26,7 @@ export default class Game {
       this.gameOver=false;
    }
    addFruit() {
-      this.timer = setInterval(() => {
+      this.FruitTimer = setInterval(() => {
          const fruit = new Fruit(this.#canvas);
          this.fruits.push(fruit);
          setTimeout(() => {
@@ -35,7 +37,19 @@ export default class Game {
          }, 8000);
      }, 1000);
     }
-    
+    NewLife() {
+        this.HeartTimer = setInterval(() => {
+           const heart = new Heart(this.#canvas);
+           this.hearts.push(heart);
+           setTimeout(() => {
+               const index = this.hearts.indexOf(heart);
+               if (index !== -1) {
+                   this.hearts.splice(index, 1);
+               }
+           }, 20000);
+       }, 1000);
+      }
+      
     alea(n) {
       return Math.floor(Math.random() * n);
     }
@@ -50,7 +64,8 @@ export default class Game {
     startAndStop() {
       if (this.gameOver) {
         cancelAnimationFrame(this.animation);
-        clearInterval(this.timer);
+        clearInterval(this.FruitTimer);
+        clearInterval(this.HeartTimer);
         this.fruits=[];
         this.gameOver = false;
         this.animation = null;
@@ -61,6 +76,7 @@ export default class Game {
     }
   }
   update() {
+    if(this.greedy.lives>=0){
    const context = this.#canvas.getContext('2d');
    context.clearRect(0, 0, this.#canvas.width, this.#canvas.height); 
    if (this.keyManager.left) this.greedy.moveLeft();
@@ -70,10 +86,18 @@ export default class Game {
    this.greedy.move(this.#canvas);
    this.greedy.stop();
    this.greedy.draw(context);
+   this.hearts = this.hearts.filter(heart => {	
+    if (this.greedy.collision(heart)) {
+        this.greedy.newLifeCounter();
+        this.displayLives();
+        return false; 
+    }
+    return true;
+});
    this.fruits = this.fruits.filter(fruit => {	
       if (this.greedy.collision(fruit)) {
           this.greedy.ScoreCounter();
-          document.getElementById('score').textContent = this.score;
+          document.getElementById("score").textContent = this.greedy.pts.toString();
           return false; 
       }
       return true;
@@ -105,9 +129,14 @@ export default class Game {
       });            
   }); 
    this.fruits.forEach(fruit => fruit.draw(context));
+   this.hearts.forEach(heart => heart.draw(context));
    this.greedy.move(this.#canvas, this.keyManager); 
    this.animation = requestAnimationFrame(this.update.bind(this));
-      
+}else{
+    this.animation=window.cancelAnimationFrame(this.update.bind(this));
+    window.alert("Game Over");
+}
+
 }
 
   keyDownActionHandler(event) {
