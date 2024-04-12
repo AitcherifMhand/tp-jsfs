@@ -40,4 +40,4 @@ Les commandes de jeu sont les touches fleches **&uparrow;,&downarrow;,&leftarrow
 
 Tout a été réalisé et fonctionne
 ### Extensions
-Greedy peut gagner des vies supplementaires avec l'objet extralife sous forme d'un coeur qui apparait tout les 25 secondes
+Greedy peut gagner des vies supplementaires avec l'objet extralife sous forme d'un coeur qui apparait tout les 30 secondes pour 5 seconds

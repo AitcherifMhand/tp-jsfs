@@ -46,8 +46,8 @@ export default class Game {
                if (index !== -1) {
                    this.hearts.splice(index, 1);
                }
-           }, 20000);
-       }, 1000);
+           }, 5000);
+       }, 30000);
       }
       
     alea(n) {
@@ -72,6 +72,7 @@ export default class Game {
       } else {
         this.gameOver = true;
         this.addFruit();
+        this.NewLife();
         this.animate();
     }
   }
