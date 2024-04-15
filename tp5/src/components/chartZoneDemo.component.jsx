@@ -1,5 +1,5 @@
 import { useState } from "react"
-
+import meteoDataByCity from "../data/meteo-data";
 import Chart   from 'chart.js/auto'
 import { Bar } from "react-chartjs-2"
 
@@ -7,7 +7,7 @@ import { Bar } from "react-chartjs-2"
 import '../assets/style/chartZone.style.css'
 
 const LABELS = ['A','B','C','D','E','F','G']
-
+const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MIN_VALUE = -3;
 const MAX_VALUE = 10;
 
@@ -15,33 +15,25 @@ const MAX_VALUE = 10;
 const randomInt = (min, max) => Math.floor( Math.random() * (max-min) + min )  
 // @return une liste d'entiers aléatoires de même longueur que LABELS
 const randomList = (min, max) => LABELS.map( label => randomInt(min, max))
-
 const ChartZoneDemo = ( { meteoData , favoriteMeteoData } ) => {
+const property = meteoDataByCity.data[1];
+
     // @return le jeux de données (datasets) du graphique
-    const buildData = ()  => {                                             
-        return (
-            {
-                labels: LABELS,                                            // définit les étiquettes en abscisses
-                datasets : [
-                    {
-                        label : 'LABEL DONNEES 1',                         // légende jeu de données 1 
-                        data : randomList(MIN_VALUE,MAX_VALUE),            // valeurs jeu de données 1 (ici aléatoires)
-                        backgroundColor: 'rgb(255,128,128)',               // couleur jeu de données 1 
-                        borderColor: 'rgba(0, 0, 0, 0.5)',
-                        borderWidth: 1
-                    },
-                    {
-                        label : 'LABEL DONNEES 2',                         // légende jeu de données 2 
-                        data : randomList(MIN_VALUE,MAX_VALUE),            // valeurs jeu de données 1 (ici aléatoires)
-                        backgroundColor: 'gold',                           // couleur jeu de données 2
-                        borderColor: 'rgba(0, 0, 0, 0.5)',
-                        borderWidth: 1
-                    },                                                     // etc. si besoin
-                ]  
-            })
+    const buildData = (property)  => {                                             
+        return {
+                labels: MONTHS,
+                datasets: [{
+                    label: `${property === 'temp_min' ? 'Températures minimales' : 'Températures maximales'} (${cityName})`,
+                    data: extractPropertyValues(cityName, property),
+                    backgroundColor: property === 'temp_min' ? 'rgb(255,128,128)' : 'gold',
+                    borderColor: 'rgba(0, 0, 0, 0.5)',
+                    borderWidth: 1
+                }]
+            };
+        
     }
 
-    const [chartData, setChartData] = useState(buildData())               // gestion des jeux de données affichées dans une variable d'état
+    const [chartData, setChartData] = useState(buildData(property))               // gestion des jeux de données affichées dans une variable d'état
 
 
     const chart = <div className="chartZone">                             
@@ -74,14 +66,25 @@ const ChartZoneDemo = ( { meteoData , favoriteMeteoData } ) => {
                     />
                   </div>
 
-    const changeData = () => {
-        setChartData(buildData())     // génère de nouvelles données aléatoires et met à jour la variable d'état
+    const changeData = (property) => {
+        setChartData(buildData(cityName, property))     // génère de nouvelles données aléatoires et met à jour la variable d'état
     }
-
+    // <button onClick = { () => changeData() }>CLIC pour générer nouvelles données aléatoires</button>  
+    const hideCharte = () =>{
+        let hide = document.getElementById("Charte");
+        hide.style.display = "none";
+    }
     return (
-        <div>          
-            <button onClick = { () => changeData() }>CLIC pour générer nouvelles données aléatoires</button>   
+        <div>
+            <button onClick={()=> hideCharte()}>Cacher</button>
+        <div id="Charte">          
+            <button onClick={() => changeData('temp_min')}>Température Minimale (°C)</button>
+            <button onClick={() => changeData('temp_max')}>Température Maximale (°C)</button>
+            <button onClick={() => changeData('pluviometrie')}>Pluviométrie (mm)</button>
+            <button onClick={() => changeData('ensoleillement')}>Ensoleillés (Jours)</button>
+            <button onClick={() => changeData('jours_gel')}>Jours de Gel (Jours)</button>
             { chart }
+        </div>
         </div>
     )
 }

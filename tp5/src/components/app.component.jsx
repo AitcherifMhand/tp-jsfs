@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 const App = () => {
   return (
     <div>App
-      < Chart/>
+      < Chart meteoData={meteoDataByCity} />
     </div>
   
   );
