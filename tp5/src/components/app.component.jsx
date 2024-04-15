@@ -1,9 +1,11 @@
 import meteoDataByCity from "../data/meteo-data";
-import City from "./city.component";
+import Chart from "./chartZoneDemo.component.jsx";
+import React, { useState } from 'react';
 const App = () => {
-<City></City>
   return (
-    <div>App</div>
+    <div>App
+      < Chart/>
+    </div>
   
   );
 }
