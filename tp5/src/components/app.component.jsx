@@ -4,8 +4,9 @@ import Weather from "./weatherdata.component.jsx";
 import React, { useState } from 'react';
 const App = () => {
   return (
-    <div>App
+    <div className="dataForCity">App
       <Weather />
+      <Chart/>
     </div>
   
   );

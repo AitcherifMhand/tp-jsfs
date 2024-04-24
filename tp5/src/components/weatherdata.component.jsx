@@ -5,28 +5,26 @@ import starOn from '../assets/images/star_on.png';
 
 const WeatherData = () => {
   const [selectedCity, setSelectedCity] = useState(null);
-  const [favorites, setFavorites] = useState([]);
-  
+  const [favoriteCity, setFavoriteCity] = useState(null);
+
   const handleCitySelect = (city) => {
     setSelectedCity(city);
   };
 
   const toggleFavorite = (city) => {
-    if (favorites.includes(city)) {
-      setFavorites(favorites.filter((fav) => fav !== city));
+    if (favoriteCity === city) {
+      setFavoriteCity(null);
     } else {
-      setFavorites([...favorites, city]);
+      setFavoriteCity(city);
     }
   };
 
   const isFavorite = (city) => {
-    return favorites.includes(city);
+    return favoriteCity === city;
   };
 
-  const generateTableRows = () => {
-    if (!selectedCity) return null;
-
-    const cityData = meteoDataByCity.find((item) => item.city === selectedCity);
+  const generateTableRows = (city) => {
+    const cityData = meteoDataByCity.find((item) => item.city === city);
     if (!cityData) return null;
 
     return (
@@ -44,7 +42,7 @@ const WeatherData = () => {
           ))}
         </tr>
         <tr>
-          <td>Pluviometrie </td>
+          <td>Pluviometrie</td>
           {cityData.data.map((monthData) => (
             <td key={monthData.pour}>{monthData.pluviometrie}mm</td>
           ))}
@@ -65,12 +63,74 @@ const WeatherData = () => {
     );
   };
 
+  const generateComparisonTable = () => {
+    if (!selectedCity || !favoriteCity) return null;
+  
+    const selectedCityData = meteoDataByCity.find((item) => item.city === selectedCity);
+    const favoriteCityData = meteoDataByCity.find((item) => item.city === favoriteCity);
+  
+    const selectedCityAverage = calculeMoy(selectedCityData.data);
+    const favoriteCityAverage = calculeMoy(favoriteCityData.data);
+  
+    return (
+      <>
+        <tr>
+          <td></td>
+          <td>Temp minimale</td>
+          <td>Temp maximale</td>
+          <td>Pluviometrie</td>
+          <td>Ensoleillement</td>
+          <td>Jours de gel</td>
+        </tr>
+        <tr>
+          <td>{selectedCity}</td>
+          <td>{selectedCityAverage.temp_min}°C</td>
+          <td>{selectedCityAverage.temp_max}°C</td>
+          <td>{selectedCityAverage.pluviometrie}mm</td>
+          <td>{selectedCityAverage.ensoleillement}h</td>
+          <td>{selectedCityAverage.jours_gel}j</td>
+        </tr>
+        <tr>
+          <td>{favoriteCity}</td>
+          <td>{favoriteCityAverage.temp_min}°C</td>
+          <td>{favoriteCityAverage.temp_max}°C</td>
+          <td>{favoriteCityAverage.pluviometrie}mm</td>
+          <td>{favoriteCityAverage.ensoleillement}h</td>
+          <td>{favoriteCityAverage.jours_gel}j</td>
+        </tr>
+      </>
+    );
+  };
+  
+  const calculeMoy = (data) => {
+    const Moy = {
+      temp_min: 0,
+      temp_max: 0,
+      pluviometrie: 0,
+      ensoleillement: 0,
+      jours_gel: 0,
+    };
+  
+    data.forEach((monthData) => {
+      Moy.temp_min += monthData.temp_min;
+      Moy.temp_max += monthData.temp_max;
+      Moy.pluviometrie += monthData.pluviometrie;
+      Moy.ensoleillement += monthData.ensoleillement;
+      Moy.jours_gel += monthData.jours_gel;
+    });
+    const numMois = data.length;
+    Moy.temp_min = +(Moy.temp_min / numMois).toFixed(1);
+    Moy.temp_max = +(Moy.temp_max / numMois).toFixed(1);
+    return Moy;
+  };
+  
+  
+  
+
   return (
     <div>
-      <h2>Weather Data</h2>
       <div>
         <select value={selectedCity} onChange={(e) => handleCitySelect(e.target.value)}>
-          <option value="">Select a city</option>
           {meteoDataByCity.map((city) => (
             <option key={city.city} value={city.city}>
               {city.city}
@@ -98,7 +158,14 @@ const WeatherData = () => {
                 ))}
               </tr>
             </thead>
-            <tbody>{generateTableRows()}</tbody>
+            <tbody>{generateTableRows(selectedCity)}</tbody>
+          </table>
+        </div>
+      )}
+      {selectedCity && favoriteCity && (
+        <div>
+          <table className='dataComparison'>
+            <tbody>{generateComparisonTable()}</tbody>
           </table>
         </div>
       )}
