@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import meteoDataByCity from '../data/meteo-data';
 
 const WeatherDataComponent = () => {
-  const [selectedCity, setSelectedCity] = useState(null); 
+  const [selectedCity, setSelectedCity] = useState(null);
   const handleCitySelect = (city) => {
     setSelectedCity(city);
   };
@@ -10,19 +10,43 @@ const WeatherDataComponent = () => {
   const generateTableRows = () => {
     if (!selectedCity) return null;
 
-    const cityData = meteoDataByCity.find((item) => item.city === selectedCity); 
+    const cityData = meteoDataByCity.find((item) => item.city === selectedCity);
     if (!cityData) return null;
 
-    return cityData.data.map((monthData) => (
-      <tr key={monthData.pour}>
-        <td>{monthData.pour}</td>
-        <td>{monthData.temp_min}</td>
-        <td>{monthData.temp_max}</td>
-        <td>{monthData.pluviometrie}</td>
-        <td>{monthData.ensoleillement}</td>
-        <td>{monthData.jours_gel}</td>
-      </tr>
-    ));
+    return (
+      <>
+        <tr>
+          <td>Temp minimale (°C)</td>
+          {cityData.data.map((monthData) => (
+            <td key={monthData.pour}>{monthData.temp_min}</td>
+          ))}
+        </tr>
+        <tr>
+          <td>Temp maximale (°C)</td>
+          {cityData.data.map((monthData) => (
+            <td key={monthData.pour}>{monthData.temp_max}</td>
+          ))}
+        </tr>
+        <tr>
+          <td>Pluviometrie (mm)</td>
+          {cityData.data.map((monthData) => (
+            <td key={monthData.pour}>{monthData.pluviometrie}</td>
+          ))}
+        </tr>
+        <tr>
+          <td>Ensoleillement</td>
+          {cityData.data.map((monthData) => (
+            <td key={monthData.pour}>{monthData.ensoleillement}</td>
+          ))}
+        </tr>
+        <tr>
+          <td>Jours de gel</td>
+          {cityData.data.map((monthData) => (
+            <td key={monthData.pour}>{monthData.jours_gel}</td>
+          ))}
+        </tr>
+      </>
+    );
   };
 
   return (
@@ -45,11 +69,9 @@ const WeatherDataComponent = () => {
             <thead>
               <tr>
                 <th></th>
-                <th>Temp min (°C)</th>
-                <th>Temps max (°C)</th>
-                <th>pluviometrie (mm)</th>
-                <th>jours_gel </th>
-                <th>ensoleillement </th>
+                {meteoDataByCity.find((item) => item.city === selectedCity).data.map((monthData) => (
+                  <th key={monthData.pour}>{monthData.pour}</th>
+                ))}
               </tr>
             </thead>
             <tbody>{generateTableRows()}</tbody>
