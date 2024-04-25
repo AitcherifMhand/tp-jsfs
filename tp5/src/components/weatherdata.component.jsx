@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import meteoDataByCity from '../data/meteo-data';
 import starOff from '../assets/images/star_off.png';
 import starOn from '../assets/images/star_on.png';
+import '../assets/style/dataCell.style.css';
+import '../assets/style/dataForCity.style.css';
+import '../assets/style/dataComparison.style.css';
 
 const WeatherData = () => {
   const [selectedCity, setSelectedCity] = useState(null);
@@ -27,45 +30,38 @@ const WeatherData = () => {
     const cityData = meteoDataByCity.find((item) => item.city === city);
     if (!cityData) return null;
 
+    const months = cityData.data.map(month =>
+      <div className="meteoData">
+        <div className="dataCell text">{month.pour}</div>
+        <div className="dataCell temperature">{month.temp_min}</div>
+        <div className="dataCell temperature">{month.temp_max}</div>
+        <div className="dataCell mm">{month.pluviometrie}</div>
+        <div className="dataCell h">{month.ensoleillement}</div>
+        <div className="dataCell">{month.jours_gel}</div>
+      </div>
+    );
+
+    months.unshift(
+      <div className="meteoData">
+        <div className="dataCell"></div>
+        <div className="dataCell">Temp minimale</div>
+        <div className="dataCell">Temp maximale</div>
+        <div className="dataCell">Pluviometrie</div>
+        <div className="dataCell">Ensoleillement</div>
+        <div className="dataCell">Jours de gel</div>
+      </div>
+    );
+
     return (
-      <>
-        <tr>
-          <td>Temp minimale</td>
-          {cityData.data.map((monthData) => (
-            <td key={monthData.pour}>{monthData.temp_min}°C</td>
-          ))}
-        </tr>
-        <tr>
-          <td>Temp maximale</td>
-          {cityData.data.map((monthData) => (
-            <td key={monthData.pour}>{monthData.temp_max}°C</td>
-          ))}
-        </tr>
-        <tr>
-          <td>Pluviometrie</td>
-          {cityData.data.map((monthData) => (
-            <td key={monthData.pour}>{monthData.pluviometrie}mm</td>
-          ))}
-        </tr>
-        <tr>
-          <td>Ensoleillement</td>
-          {cityData.data.map((monthData) => (
-            <td key={monthData.pour}>{monthData.ensoleillement}h</td>
-          ))}
-        </tr>
-        <tr>
-          <td>Jours de gel</td>
-          {cityData.data.map((monthData) => (
-            <td key={monthData.pour}>{monthData.jours_gel}j</td>
-          ))}
-        </tr>
-      </>
+      <div className="dataForCity">
+        {months}
+      </div>
     );
   };
 
   const generateComparisonTable = () => {
     if (!selectedCity || !favoriteCity) return null;
-  
+
     const selectedCityData = meteoDataByCity.find((item) => item.city === selectedCity);
     const favoriteCityData = meteoDataByCity.find((item) => item.city === favoriteCity);
   
@@ -73,35 +69,37 @@ const WeatherData = () => {
     const favoriteCityAverage = calculeMoy(favoriteCityData.data);
   
     return (
-      <>
-        <tr>
-          <td></td>
-          <td>Temp minimale</td>
-          <td>Temp maximale</td>
-          <td>Pluviometrie</td>
-          <td>Ensoleillement</td>
-          <td>Jours de gel</td>
-        </tr>
-        <tr>
-          <td>{selectedCity}</td>
-          <td>{selectedCityAverage.temp_min}°C</td>
-          <td>{selectedCityAverage.temp_max}°C</td>
-          <td>{selectedCityAverage.pluviometrie}mm</td>
-          <td>{selectedCityAverage.ensoleillement}h</td>
-          <td>{selectedCityAverage.jours_gel}j</td>
-        </tr>
-        <tr>
-          <td>{favoriteCity}</td>
-          <td>{favoriteCityAverage.temp_min}°C</td>
-          <td>{favoriteCityAverage.temp_max}°C</td>
-          <td>{favoriteCityAverage.pluviometrie}mm</td>
-          <td>{favoriteCityAverage.ensoleillement}h</td>
-          <td>{favoriteCityAverage.jours_gel}j</td>
-        </tr>
-      </>
-    );
-  };
+      <div className="dataComparison">
+        <div className="meteoData">
+          <div className="dataCell"></div>
+          <div className="dataCell">Temp minimale</div>
+          <div className="dataCell">Temp maximale</div>
+          <div className="dataCell">Pluviometrie</div>
+          <div className="dataCell">Ensoleillement</div>
+          <div className="dataCell">Jours de gel</div>
+        </div>
   
+        <div className="meteoData">
+          <div className="dataCell">{selectedCity}</div>
+          <div className="dataCell">{selectedCityAverage.temp_min}°C</div>
+          <div className="dataCell">{selectedCityAverage.temp_max}°C</div>
+          <div className="dataCell">{selectedCityAverage.pluviometrie}mm</div>
+          <div className="dataCell">{selectedCityAverage.ensoleillement}h</div>
+          <div className="dataCell">{selectedCityAverage.jours_gel}j</div>
+        </div>
+  
+        <div className="meteoData favorite">
+          <div className='dataCell'>{favoriteCity}</div>
+          <div className='dataCell'>{favoriteCityAverage.temp_min}°C</div>
+          <div className='dataCell'>{favoriteCityAverage.temp_max}°C</div>
+          <div className='dataCell'>{favoriteCityAverage.pluviometrie}mm</div>
+          <div className='dataCell'>{favoriteCityAverage.ensoleillement}h</div>
+          <div className='dataCell'>{favoriteCityAverage.jours_gel}j</div>
+        </div>
+      </div>
+  );
+};
+
   const calculeMoy = (data) => {
     const Moy = {
       temp_min: 0,
@@ -123,9 +121,6 @@ const WeatherData = () => {
     Moy.temp_max = +(Moy.temp_max / numMois).toFixed(1);
     return Moy;
   };
-  
-  
-  
 
   return (
     <div>
@@ -149,26 +144,10 @@ const WeatherData = () => {
       {selectedCity && (
         <div>
           <h3>Data for {selectedCity}</h3>
-          <table className='dataForCity'>
-            <thead>
-              <tr>
-                <th></th>
-                {meteoDataByCity.find((item) => item.city === selectedCity).data.map((monthData) => (
-                  <th key={monthData.pour}>{monthData.pour}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>{generateTableRows(selectedCity)}</tbody>
-          </table>
+          {generateTableRows(selectedCity)}
         </div>
       )}
-      {selectedCity && favoriteCity && (
-        <div>
-          <table className='dataComparison'>
-            <tbody>{generateComparisonTable()}</tbody>
-          </table>
-        </div>
-      )}
+      {generateComparisonTable()}
     </div>
   );
 };
