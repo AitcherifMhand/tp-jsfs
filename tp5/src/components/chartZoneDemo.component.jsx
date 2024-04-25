@@ -17,7 +17,8 @@ const randomList = (min, max) => LABELS.map( label => randomInt(min, max))
 
 const ChartZoneDemo = ( { meteoData , favoriteMeteoData } ) => {
     // @return le jeux de données (datasets) du graphique
-    const buildData = ()  => {                                             
+    const buildData = ()  => {  
+                                                   
         return (
             {
                 labels: LABELS,                                            // définit les étiquettes en abscisses
@@ -76,24 +77,27 @@ const ChartZoneDemo = ( { meteoData , favoriteMeteoData } ) => {
     const changeData = () => {
         setChartData(buildData())     // génère de nouvelles données aléatoires et met à jour la variable d'état
     }
-    const hideCharte = () =>{
-        let hide = document.getElementById("Charte");
-        hide.style.display = "none";
-    }
+    const [chartVisible, setChartVisible] = useState(true);
+    
+    const hideChart = () => {
+            setChartVisible(!chartVisible);
+    };
+    
     return (
-        <div>
-            <button onClick={()=>hideCharte()}>Cacher</button>
-            <div id="Charte">
-            <div className="buttons">
-            <button >Temp minimale</button>
-            <button >Temp maximale</button>
-            <button>Pluviometrie</button>
-            <button>Ensoleillement</button>
-            <button>Jours de gel</button>
+            <div>
+                <button onClick={hideChart}>Cacher</button>
+                <div id="Charte" style={{ display: chartVisible ? 'block' : 'none' }}>
+                    <div className="buttons">
+                        <button>Temp minimale</button>
+                        <button>Temp maximale</button>
+                        <button>Pluviometrie</button>
+                        <button>Ensoleillement</button>
+                        <button>Jours de gel</button>
+                    </div>
+                    {chart}
+                </div>
             </div>
-            { chart }
-            </div>
-        </div>
-    )
-}
-export default ChartZoneDemo
+        );
+    };
+export default ChartZoneDemo;
+    
