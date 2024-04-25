@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect  } from 'react';
 import meteoDataByCity from '../data/meteo-data';
 import starOff from '../assets/images/star_off.png';
 import starOn from '../assets/images/star_on.png';
@@ -6,20 +6,22 @@ import '../assets/style/dataCell.style.css';
 import '../assets/style/dataForCity.style.css';
 import '../assets/style/dataComparison.style.css';
 
-const WeatherData = () => {
-  const [selectedCity, setSelectedCity] = useState(null);
-  const [favoriteCity, setFavoriteCity] = useState(null);
+const WeatherData = ({ selectedCity, favoriteCity, onCitySelect, onToggleFavorite }) => {
+  useEffect(() => {
+    if (meteoDataByCity.length > 0) {
+      if (!selectedCity) {
+        onCitySelect(meteoDataByCity[0].city);
+        onToggleFavorite(meteoDataByCity[0].city);
+      }
+    }
+  }, [selectedCity, onCitySelect, onToggleFavorite]);
 
   const handleCitySelect = (city) => {
-    setSelectedCity(city);
+    onCitySelect(city);
   };
 
   const toggleFavorite = (city) => {
-    if (favoriteCity === city) {
-      setFavoriteCity(null);
-    } else {
-      setFavoriteCity(city);
-    }
+    onToggleFavorite(city);
   };
 
   const isFavorite = (city) => {

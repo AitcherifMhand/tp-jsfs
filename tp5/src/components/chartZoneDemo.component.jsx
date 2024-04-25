@@ -82,8 +82,15 @@ const ChartZoneDemo = ( { meteoData , favoriteMeteoData } ) => {
     }
     return (
         <div>
-            <button onClick={()=> hideCharte()}>Cacher</button>
+            <button onClick={()=>hideCharte()}>Cacher</button>
             <div id="Charte">
+            <div className="buttons">
+            <button >Temp minimale</button>
+            <button >Temp maximale</button>
+            <button>Pluviometrie</button>
+            <button>Ensoleillement</button>
+            <button>Jours de gel</button>
+            </div>
             { chart }
             </div>
         </div>
